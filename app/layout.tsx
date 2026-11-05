@@ -143,6 +143,17 @@ export default function RootLayout({
                     ))}
                   </ul>
                 </nav>
+                <nav
+                  aria-label="Legal"
+                  className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
+                >
+                  <Link className={footerLinkClass} href="/privacy">
+                    Privacy Policy
+                  </Link>
+                  <Link className={footerLinkClass} href="/terms">
+                    Terms of Use
+                  </Link>
+                </nav>
                 <p className="text-sm text-default-600">
                   Built by{" "}
                   <Link
