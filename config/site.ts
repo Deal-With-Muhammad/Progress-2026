@@ -61,6 +61,7 @@ export const siteConfig = {
 
   links: {
     github: "https://github.com/Deal-With-Muhammad",
+    repo: "https://github.com/Deal-With-Muhammad/Progress-2026",
     sponsor: "https://patreon.com/jrgarciadev",
     portfolio: "https://www.dealwithmuhammad.com",
     caseStudy: "https://www.dealwithmuhammad.com/work/progress-2026",

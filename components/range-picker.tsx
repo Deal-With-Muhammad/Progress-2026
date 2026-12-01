@@ -103,12 +103,15 @@ function YearControl({
   value,
   onChange,
   selectRef,
+  highlight,
 }: {
   id: string;
   label: string;
   value: number;
   onChange: (year: number) => void;
   selectRef?: Ref<HTMLSelectElement>;
+  /** Briefly ringed after "Custom" is tapped, to show where the years are picked. */
+  highlight?: boolean;
 }) {
   const step = (by: number) =>
     onChange(Math.min(MAX_YEAR, Math.max(MIN_YEAR, value + by)));
@@ -123,7 +126,14 @@ function YearControl({
       >
         {label}
       </label>
-      <div className="flex h-12 items-center rounded-full border border-default-200 bg-content1 px-1 shadow-sm transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 hover:border-default-300">
+      <div
+        className={clsx(
+          "flex h-12 items-center rounded-full border bg-content1 px-1 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30",
+          highlight
+            ? "border-primary ring-2 ring-primary/30"
+            : "border-default-200 hover:border-default-300",
+        )}
+      >
         <button
           aria-label={`${label}: previous year`}
           className={stepButton}
@@ -173,6 +183,7 @@ export default function RangePicker({
   onChange,
 }: RangePickerProps) {
   const [copied, setCopied] = useState(false);
+  const [customHint, setCustomHint] = useState(false);
   const fromSelect = useRef<HTMLSelectElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -190,6 +201,28 @@ export default function RangePicker({
 
     return () => window.clearTimeout(id);
   }, [copied]);
+
+  useEffect(() => {
+    if (!customHint) return;
+    const id = window.setTimeout(() => setCustomHint(false), 1600);
+
+    return () => window.clearTimeout(id);
+  }, [customHint]);
+
+  /** "Custom": ring the two year controls and open the From menu straight away. */
+  function pickCustom() {
+    const select = fromSelect.current;
+
+    if (!select) return;
+    setCustomHint(true);
+    select.focus();
+    try {
+      // Opens the year list itself (needs the tap that got us here).
+      select.showPicker();
+    } catch {
+      // Older browsers: the menu stays focused and ringed, one tap from open.
+    }
+  }
 
   // Moving one end past the other drags the other end along with it.
   const setFrom = (from: number) =>
@@ -239,13 +272,11 @@ export default function RangePicker({
             title={
               option.range
                 ? rangeLabel(option.range)
-                : "Pick your own years below"
+                : "Pick your own From and To years"
             }
             type="button"
             onClick={() =>
-              option.range
-                ? onChange(option.range)
-                : fromSelect.current?.focus()
+              option.range ? onChange(option.range) : pickCustom()
             }
           >
             {option.active ? (
@@ -266,6 +297,7 @@ export default function RangePicker({
 
       <div className="flex items-end justify-center gap-2 sm:gap-4">
         <YearControl
+          highlight={customHint}
           id="range-from"
           label="From"
           selectRef={fromSelect}
@@ -289,6 +321,7 @@ export default function RangePicker({
           </svg>
         </span>
         <YearControl
+          highlight={customHint}
           id="range-to"
           label="To"
           value={range.to}

@@ -56,7 +56,11 @@ export default function Navbar({
         justify="end"
       >
         <NavbarItem className="hidden sm:flex gap-2">
-          <Link isExternal aria-label="Github" href={siteConfig.links.github}>
+          <Link
+            isExternal
+            aria-label="Source code on GitHub"
+            href={siteConfig.links.repo}
+          >
             <GithubIcon className="text-default-500" />
           </Link>
           <ThemeSwitch />
@@ -70,7 +74,11 @@ export default function Navbar({
       </NavbarContent>
 
       <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-        <Link isExternal aria-label="Github" href={siteConfig.links.github}>
+        <Link
+            isExternal
+            aria-label="Source code on GitHub"
+            href={siteConfig.links.repo}
+          >
           <GithubIcon className="text-default-500" />
         </Link>
         <ThemeSwitch />
