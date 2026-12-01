@@ -44,7 +44,7 @@ export const PRIVACY: LegalDoc = {
         [
           "Vercel :: hosts the site. Like any web host it receives your IP address, browser details and the addresses you request, and it may keep request logs under its own policy. I can't turn that off, and I don't control how long Vercel keeps them.",
           "ipapi.co :: receives your IP address from your browser on each visit, under its own privacy policy.",
-          "Upstash :: runs the Redis database that holds the visit counter's daily codes and totals. The database is in the United States.",
+          "Cloudflare :: runs the database that holds the visit counter's daily codes and totals. The database is in the United States.",
         ],
         "I don't sell your data, and there are no ads or ad trackers on this site. Some of these providers are outside Malaysia, so your data may be handled in other countries, including the United States.",
       ],
